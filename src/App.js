@@ -40,40 +40,21 @@ export default function App() {
   const heroRef = useRef(null);
   const inView = useInView(heroRef, { amount: 0.5 });
 
-  // Scroll trigger: play video on scroll down, pause on scroll up
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let lastScrollY = window.scrollY;
-
-    const onScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY) {
-        // Scrolling down: play video
-        video.play();
-      }
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <div className="font-serif bg-gradient-to-br from-amber-50 via-orange-100 to-amber-200 min-h-screen">
+    <div className="font-serif bg-gradient-to-br from-amber-50 via-orange-100 to-amber-200 min-h-screen w-full">
       {/* Hero Section */}
       <motion.section
         ref={heroRef}
-        className="relative h-screen flex items-center justify-center text-center overflow-hidden"
+        className="relative w-screen h-screen flex items-center justify-center text-center overflow-hidden"
       >
         {/* Background Video */}
         <video
-          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
+          controls={false}
+          preload="auto"
           className="absolute w-full h-full object-cover z-0"
           style={{ filter: "brightness(1.1) contrast(1.2)" }}
         >
